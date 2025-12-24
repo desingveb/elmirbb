@@ -1,0 +1,345 @@
+/* Contact Page Specific Styles - YENİ DİZAYN */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.contact-card {
+    background: linear-gradient(135deg, rgba(30, 20, 60, 0.95), rgba(15, 10, 40, 0.95));
+    border: 2px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    text-align: center;
+    transition: all 0.6s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-card::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(138, 43, 226, 0.3), transparent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.8s ease;
+}
+
+.contact-card:hover::after {
+    width: 600px;
+    height: 600px;
+}
+
+.contact-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-12px) rotate(-2deg);
+    box-shadow: 
+        0 20px 50px rgba(138, 43, 226, 0.4),
+        0 0 40px rgba(138, 43, 226, 0.3);
+}
+
+.contact-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    transition: all 0.8s ease;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 0 15px rgba(138, 43, 226, 0.4));
+}
+
+.contact-card:hover .contact-icon {
+    transform: scale(1.4) rotateY(360deg);
+    filter: drop-shadow(0 0 30px var(--color-primary));
+}
+
+.contact-card h3 {
+    color: var(--color-primary);
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 0 15px rgba(138, 43, 226, 0.4);
+}
+
+.contact-link {
+    display: inline-block;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 0.9rem 1.8rem;
+    border: 2px solid var(--color-primary);
+    border-radius: 10px;
+    margin: 1rem 0;
+    transition: all 0.5s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 0 25px rgba(138, 43, 226, 0.3);
+    word-break: break-all;
+}
+
+.contact-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--color-primary);
+    transition: all 0.6s ease;
+}
+
+.contact-link:hover::before {
+    left: 0;
+}
+
+.contact-link:hover {
+    color: white;
+    box-shadow: 
+        0 0 50px rgba(138, 43, 226, 0.7),
+        0 8px 30px rgba(138, 43, 226, 0.5);
+    transform: scale(1.1) rotate(-1deg);
+}
+
+.contact-link span {
+    position: relative;
+    z-index: 1;
+}
+
+.contact-link:focus {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+.copy-btn {
+    background-color: transparent;
+    color: var(--color-text-dim);
+    border: 1px solid var(--color-border);
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 0.8rem;
+    transition: all 0.5s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.copy-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(138, 43, 226, 0.4);
+    background-color: rgba(138, 43, 226, 0.1);
+}
+
+.copy-btn:active {
+    transform: scale(0.9);
+}
+
+.contact-hint {
+    color: var(--color-text-dim);
+    font-size: 0.85rem;
+    margin-top: 0.8rem;
+    position: relative;
+    z-index: 1;
+}
+
+.toast {
+    position: fixed;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: white;
+    padding: 1.2rem 2.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.6s ease;
+    z-index: 9999;
+    box-shadow: 
+        0 10px 40px rgba(138, 43, 226, 0.6),
+        0 0 30px rgba(138, 43, 226, 0.4);
+    max-width: 90%;
+    text-align: center;
+}
+
+.toast.show {
+    bottom: 2rem;
+    animation: toastSlideUp 0.8s ease;
+}
+
+@keyframes toastSlideUp {
+    0% {
+        transform: translateX(-50%) scale(0.5) translateY(100px) rotate(-10deg);
+        opacity: 0;
+    }
+    60% {
+        transform: translateX(-50%) scale(1.1) translateY(0) rotate(5deg);
+    }
+    100% {
+        transform: translateX(-50%) scale(1) translateY(0) rotate(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .contact-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.8rem;
+    }
+
+    .contact-card {
+        padding: 2.2rem;
+    }
+
+    .contact-icon {
+        font-size: 3.2rem;
+    }
+
+    .contact-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .contact-link {
+        font-size: 1.05rem;
+        padding: 0.85rem 1.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .contact-card {
+        padding: 2rem;
+    }
+
+    .contact-card:hover {
+        transform: translateY(-8px) rotate(-1deg);
+    }
+
+    .contact-icon {
+        font-size: 3rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .contact-card h3 {
+        font-size: 1.4rem;
+    }
+
+    .contact-link {
+        font-size: 1rem;
+        padding: 0.8rem 1.4rem;
+    }
+
+    .contact-link:hover {
+        transform: scale(1.05);
+    }
+
+    .copy-btn {
+        font-size: 0.85rem;
+        padding: 0.55rem 1.1rem;
+    }
+
+    .contact-hint {
+        font-size: 0.8rem;
+    }
+
+    .toast {
+        padding: 1rem 2rem;
+        font-size: 0.95rem;
+        max-width: 85%;
+    }
+
+    .toast.show {
+        bottom: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-grid {
+        gap: 1.2rem;
+    }
+
+    .contact-card {
+        padding: 1.8rem;
+    }
+
+    .contact-icon {
+        font-size: 2.8rem;
+    }
+
+    .contact-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .contact-link {
+        font-size: 0.95rem;
+        padding: 0.75rem 1.2rem;
+        margin: 0.8rem 0;
+    }
+
+    .contact-link:hover {
+        transform: scale(1.03);
+    }
+
+    .copy-btn {
+        font-size: 0.8rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .contact-hint {
+        font-size: 0.75rem;
+    }
+
+    .toast {
+        padding: 0.9rem 1.5rem;
+        font-size: 0.9rem;
+        bottom: -120px;
+        max-width: 80%;
+    }
+
+    .toast.show {
+        bottom: 1rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .contact-card {
+        padding: 1.5rem;
+    }
+
+    .contact-icon {
+        font-size: 2.5rem;
+    }
+
+    .contact-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .contact-link {
+        font-size: 0.9rem;
+        padding: 0.7rem 1rem;
+    }
+
+    .copy-btn {
+        font-size: 0.75rem;
+        padding: 0.45rem 0.9rem;
+    }
+
+    .toast {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.85rem;
+    }
+}

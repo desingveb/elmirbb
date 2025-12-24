@@ -1,0 +1,502 @@
+/* CSS Variables - YENİ DİZAYN */
+:root {
+    --color-bg: #0f0a1e;
+    --color-bg-secondary: #1a1035;
+    --color-primary: #8a2be2;
+    --color-primary-dark: #6a1bb2;
+    --color-text: #e8e4f0;
+    --color-text-dim: #a89bb8;
+    --color-border: #3a2555;
+    --border-radius: 16px;
+    --transition: 0.4s ease;
+    --nav-height: 70px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+    width: 100%;
+}
+
+/* Animated Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(106, 27, 178, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(138, 43, 226, 0.05) 0%, transparent 40%);
+    animation: bgShift 25s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(0deg, rgba(138, 43, 226, 0.03) 0px, transparent 1px, transparent 2px, rgba(138, 43, 226, 0.03) 3px),
+        repeating-linear-gradient(90deg, rgba(138, 43, 226, 0.03) 0px, transparent 1px, transparent 2px, rgba(138, 43, 226, 0.03) 3px);
+    background-size: 60px 60px;
+    animation: gridSlide 40s linear infinite;
+    pointer-events: none;
+    opacity: 0.4;
+    z-index: -1;
+}
+
+@keyframes bgShift {
+    0%, 100% { 
+        transform: scale(1) rotate(0deg);
+        opacity: 0.5; 
+    }
+    33% { 
+        transform: scale(1.1) rotate(3deg);
+        opacity: 0.7; 
+    }
+    66% { 
+        transform: scale(0.95) rotate(-3deg);
+        opacity: 0.6; 
+    }
+}
+
+@keyframes gridSlide {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(60px, 60px); }
+}
+
+/* Header & Navigation */
+.header {
+    background: linear-gradient(135deg, rgba(26, 16, 53, 0.98), rgba(15, 10, 30, 0.98));
+    border-bottom: 2px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 10px 40px rgba(138, 43, 226, 0.2);
+    backdrop-filter: blur(25px);
+    width: 100%;
+    height: var(--nav-height);
+}
+
+.nav {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    gap: 1rem;
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-primary);
+    letter-spacing: 4px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.4s ease;
+    animation: brandPulse 4s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+.nav-brand:hover {
+    transform: scale(1.1) rotate(-5deg);
+    animation: none;
+    text-shadow: 
+        0 0 30px var(--color-primary),
+        0 0 60px rgba(138, 43, 226, 0.6);
+}
+
+@keyframes brandPulse {
+    0%, 100% { 
+        text-shadow: 0 0 15px rgba(138, 43, 226, 0.4);
+        transform: scale(1);
+    }
+    50% { 
+        text-shadow: 0 0 30px rgba(138, 43, 226, 0.7);
+        transform: scale(1.05);
+    }
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    position: relative;
+    z-index: 1001;
+    flex-shrink: 0;
+}
+
+.nav-toggle span {
+    width: 28px;
+    height: 3px;
+    background: var(--color-primary);
+    transition: all 0.4s ease;
+    border-radius: 3px;
+}
+
+.nav-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(9px, 9px);
+}
+
+.nav-toggle.active span:nth-child(2) {
+    opacity: 0;
+    transform: scale(0);
+}
+
+.nav-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(9px, -9px);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-menu a {
+    color: var(--color-text);
+    text-decoration: none;
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    transition: all 0.4s ease;
+    white-space: nowrap;
+    font-size: 0.95rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-menu a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: all 0.4s ease;
+    transform: translateX(-50%);
+}
+
+.nav-menu a:hover::before,
+.nav-menu a.active::before {
+    width: 80%;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--color-primary);
+    background-color: rgba(138, 43, 226, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(135deg, rgba(26, 16, 53, 0.98), rgba(15, 10, 30, 0.98));
+    border-top: 2px solid var(--color-border);
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--color-text-dim);
+    margin-top: auto;
+    position: relative;
+    width: 100%;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+    animation: footerWave 4s ease-in-out infinite;
+}
+
+@keyframes footerWave {
+    0%, 100% { transform: translateX(-100%) scaleX(0.5); }
+    50% { transform: translateX(100%) scaleX(1.5); }
+}
+
+/* Common Utilities */
+.back-btn {
+    display: inline-block;
+    color: var(--color-primary);
+    text-decoration: none;
+    padding: 0.8rem 1.8rem;
+    border: 2px solid var(--color-primary);
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(138, 43, 226, 0.3);
+}
+
+.back-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--color-primary);
+    transition: all 0.5s ease;
+    z-index: -1;
+}
+
+.back-btn:hover::before {
+    left: 0;
+}
+
+.back-btn:hover {
+    color: white;
+    box-shadow: 0 0 50px rgba(138, 43, 226, 0.7);
+    transform: translateX(-10px) scale(1.05);
+}
+
+.back-btn span {
+    position: relative;
+    z-index: 1;
+}
+
+.main-content {
+    flex: 1;
+    padding: 2rem;
+    animation: pageEnter 1s ease-out;
+    width: 100%;
+    max-width: 100%;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 1rem;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.page-header h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--color-primary);
+    margin-bottom: 0.8rem;
+    filter: drop-shadow(0 0 20px rgba(138, 43, 226, 0.5));
+    text-shadow: 0 0 30px rgba(138, 43, 226, 0.5);
+    animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.page-header p {
+    color: var(--color-text-dim);
+    font-size: clamp(1rem, 2vw, 1.1rem);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive Design - Tablet */
+@media (max-width: 1024px) {
+    .nav {
+        padding: 1rem 1.5rem;
+    }
+
+    .nav-menu {
+        gap: 0.3rem;
+    }
+
+    .nav-menu a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    .container {
+        padding: 0 1.5rem;
+    }
+}
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+    :root {
+        --nav-height: 60px;
+    }
+
+    .nav {
+        padding: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .nav-toggle {
+        display: flex;
+        order: 3;
+    }
+
+    .nav-brand {
+        order: 1;
+        font-size: 1.3rem;
+    }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: var(--nav-height);
+        flex-direction: column;
+        background: linear-gradient(135deg, rgba(26, 16, 53, 0.99), rgba(15, 10, 30, 0.99));
+        width: 100%;
+        text-align: center;
+        transition: left 0.4s ease;
+        box-shadow: 0 15px 60px rgba(0, 0, 0, 0.9);
+        padding: 2rem 0;
+        gap: 0;
+        backdrop-filter: blur(25px);
+        align-items: center;
+        max-height: calc(100vh - var(--nav-height));
+        overflow-y: auto;
+        order: 4;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-menu li {
+        margin: 0.5rem 0;
+        width: 100%;
+    }
+
+    .nav-menu a {
+        display: block;
+        width: 80%;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+
+    .container {
+        padding: 0 0.5rem;
+    }
+
+    .back-btn {
+        padding: 0.7rem 1.4rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Mobile Small Screens */
+@media (max-width: 480px) {
+    .nav {
+        padding: 0.8rem;
+    }
+
+    .nav-brand {
+        font-size: 1.2rem;
+        letter-spacing: 3px;
+    }
+
+    .nav-toggle span {
+        width: 24px;
+    }
+
+    .page-header h1 {
+        font-size: clamp(1.5rem, 6vw, 2.5rem);
+    }
+
+    .back-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+    }
+
+    .footer {
+        padding: 1.5rem 0.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Landscape Mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .nav-menu {
+        max-height: calc(100vh - var(--nav-height));
+        overflow-y: auto;
+    }
+
+    .nav-menu a {
+        padding: 0.8rem 1.2rem;
+    }
+}
+
+/* Extra Small Devices */
+@media (max-width: 360px) {
+    .nav-brand {
+        font-size: 1.1rem;
+    }
+
+    .container {
+        padding: 0 0.3rem;
+    }
+}

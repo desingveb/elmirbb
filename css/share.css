@@ -1,0 +1,169 @@
+/* Share Button Styles - YENİ DİZAYN */
+
+.share-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.share-btn {
+    padding: 0.8rem 1rem;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 0 25px rgba(138, 43, 226, 0.4);
+    position: relative;
+    z-index: 100;
+}
+
+.share-btn:hover {
+    transform: scale(1.15) rotate(20deg);
+    box-shadow: 0 0 40px rgba(138, 43, 226, 0.7);
+}
+
+.share-btn:active {
+    transform: scale(0.9);
+}
+
+.share-btn.active {
+    transform: rotate(360deg);
+}
+
+.share-icon {
+    font-size: 1.3rem;
+    transition: transform 0.4s ease;
+}
+
+.share-menu {
+    position: absolute;
+    top: calc(100% + 1rem);
+    right: 0;
+    background: linear-gradient(135deg, rgba(30, 20, 60, 0.99), rgba(15, 10, 40, 0.99));
+    border: 2px solid var(--color-border);
+    border-radius: 15px;
+    backdrop-filter: blur(25px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9);
+    padding: 0.5rem;
+    display: none;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 180px;
+    z-index: 1000;
+}
+
+.share-menu.active {
+    display: flex;
+    animation: shareMenuPop 0.5s ease;
+}
+
+@keyframes shareMenuPop {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.8) rotate(-10deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+    }
+}
+
+.share-option {
+    padding: 0.9rem 1.2rem;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: all 0.4s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.share-option:hover {
+    background: rgba(138, 43, 226, 0.2);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    transform: translateX(8px) scale(1.05);
+}
+
+.share-option:active {
+    transform: scale(0.95);
+}
+
+.share-platform-icon {
+    font-size: 1.3rem;
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: white;
+    padding: 1.2rem 2.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.6s ease;
+    z-index: 9999;
+    box-shadow: 
+        0 10px 40px rgba(138, 43, 226, 0.6),
+        0 0 30px rgba(138, 43, 226, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.toast.show {
+    bottom: 2rem;
+    animation: toastBounceIn 0.8s ease;
+}
+
+@keyframes toastBounceIn {
+    0% {
+        transform: translateX(-50%) scale(0.5) translateY(150px) rotate(-15deg);
+        opacity: 0;
+    }
+    60% {
+        transform: translateX(-50%) scale(1.15) translateY(0) rotate(5deg);
+    }
+    100% {
+        transform: translateX(-50%) scale(1) translateY(0) rotate(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .share-wrapper {
+        order: 2;
+        margin-left: auto;
+    }
+    
+    .share-menu {
+        right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .share-btn {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .toast {
+        padding: 1rem 2rem;
+        font-size: 0.9rem;
+    }
+}
